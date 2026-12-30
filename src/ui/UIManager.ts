@@ -323,7 +323,9 @@ export class UIManager {
       }
     }
 
-    const choicesHtml = ev.choices
+    const shuffledChoices = [...ev.choices];
+    for (let i = shuffledChoices.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledChoices[i], shuffledChoices[j]] = [shuffledChoices[j], shuffledChoices[i]]; }
+    const choicesHtml = shuffledChoices
       .map(
         (c) => `
         <button type="button" class="choice-btn" data-choose-option="${c.id}">
