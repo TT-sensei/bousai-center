@@ -401,6 +401,7 @@ export class UIManager {
         <h2 class="event-title">${fb.resultTitle}</h2>
         <p class="event-desc">${fb.resultText}</p>
         ${fb.prepBonusText ? `<div class="prep-callout prep-good">✨ ${fb.prepBonusText}</div>` : ''}
+        <div class="prep-callout">🌙 つき：${fb.choice.quality === 'best' ? 'いい判断！なぜこの判断がよかったと思う？' : fb.choice.quality === 'ok' ? '次はどうしたら、もっと安全にできるかな？' : 'ちょっと危なかったね。何を見落としていたと思う？'}</div>
         <button type="button" class="btn-continue-event" id="btn-continue-event">${nextLabel}</button>
       </div>
     `;
@@ -573,7 +574,7 @@ export class UIManager {
           </div>
 
           <div class="learning-note">
-            <strong>📘 防災メモ（現実の災害でも大切なこと）</strong>
+            <strong>📘 今回のミッションで学んだこと・防災メモ</strong>
             <ul style="margin:6px 0 0;padding-left:18px;">
               ${ev.learningNotes.map((n) => `<li>${n}</li>`).join('')}
             </ul>

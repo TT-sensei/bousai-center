@@ -21,8 +21,12 @@
 
 - HTML / CSS / JavaScript の静的サイトです。外部API・APIキー・課金サービスは使いません。
 - 記録は端末内（localStorage）だけに保存され、外部へ送信されません。
-- イラストは教育用なら自由に使えます。
+- イラストは教育用なら自由に使えます（改変しての利用も可。商用利用と、イラスト単体での再配布・販売は不可）。
 
 ## ライセンス
 
 同梱ライブラリのライセンスは LICENSES.txt を参照してください。フォントは SIL Open Font License です。
+
+## ビルド
+
+依存は phaser と eventemitter3 のみです。`npm install` のあと、esbuild で `src/main.ts` をバンドルして `dist/bundle.js` を作ります（外部CDNは使いません）。
